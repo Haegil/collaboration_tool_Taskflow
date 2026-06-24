@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Design Guide Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: 'var(--primary)',
+                secondary: 'var(--secondary)',
+                accent: 'var(--accent)',
+                bg: 'var(--background)',
+                surface: 'var(--surface)',
+                border: 'var(--border)',
+                text: 'var(--text-main)',
+                muted: 'var(--text-muted)',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Malgun Gothic', 'sans-serif'],
+              display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'SFMono-Regular', 'Consolas', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --primary: #5f8d7a;
+        --secondary: #a7c4a0;
+        --accent: #7fa38d;
+        --background: #f4f7f4;
+        --surface: #ffffff;
+        --border: #d6e2da;
+        --text-main: #1f2937;
+        --text-muted: #6b7280;
+      }
+
+      .dark {
+        --primary: #7fb69e;
+        --secondary: #1f2937;
+        --accent: #374151;
+        --background: #111827;
+        --surface: #1f2937;
+        --border: #374151;
+        --text-main: #f3f4f6;
+        --text-muted: #9ca3af;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--background);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-brand-bg font-sans text-brand-text">
+    <div class="flex min-h-screen flex-col">
+      <header class="sticky top-0 z-10 border-b border-brand-border bg-brand-surface">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+          <div class="flex w-40 shrink-0 items-center gap-2">
+            <div class="flex h-9 w-9 items-center justify-center rounded-sm border border-brand-border bg-brand-primary font-bold text-white">
+              UI
+            </div>
+            <div>
+              <h1 class="font-display text-base font-extrabold text-brand-primary">Design Guide</h1>
+              <p class="text-xs font-semibold text-brand-muted">reference screen</p>
+            </div>
+          </div>
+
+          <div class="mx-4 hidden max-w-sm flex-1 items-center border border-brand-border bg-brand-bg px-3 py-2 sm:flex">
+            <span class="mr-2 text-brand-muted">⌕</span>
+            <input
+              class="w-full bg-transparent text-sm font-semibold text-brand-text placeholder:text-brand-muted focus:outline-none"
+              placeholder="검색어를 입력하세요"
+            />
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <button class="border border-brand-border bg-brand-surface px-3 py-2 text-xs font-bold text-brand-muted transition-colors hover:bg-brand-bg">
+              필터
+            </button>
+            <button class="bg-brand-primary px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-accent">
+              새 항목
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-5">
+        <section class="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <article class="border border-brand-border bg-brand-surface p-4">
+            <p class="text-xs font-bold text-brand-muted">TOTAL</p>
+            <div class="mt-3 flex items-end justify-between">
+              <strong class="font-mono text-3xl font-extrabold">128</strong>
+              <span class="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">NORMAL</span>
+            </div>
+          </article>
+          <article class="border border-brand-border bg-brand-surface p-4">
+            <p class="text-xs font-bold text-brand-muted">IN PROGRESS</p>
+            <div class="mt-3 flex items-end justify-between">
+              <strong class="font-mono text-3xl font-extrabold">34</strong>
+              <span class="border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">RUNNING</span>
+            </div>
+          </article>
+          <article class="border border-brand-border bg-brand-surface p-4">
+            <p class="text-xs font-bold text-brand-muted">WARNING</p>
+            <div class="mt-3 flex items-end justify-between">
+              <strong class="font-mono text-3xl font-extrabold">7</strong>
+              <span class="border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">CHECK</span>
+            </div>
+          </article>
+          <article class="border border-brand-border bg-brand-surface p-4">
+            <p class="text-xs font-bold text-brand-muted">ERROR</p>
+            <div class="mt-3 flex items-end justify-between">
+              <strong class="font-mono text-3xl font-extrabold">2</strong>
+              <span class="border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700">ERROR</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <aside class="border border-brand-border bg-brand-surface p-4 lg:col-span-3">
+            <h2 class="font-display text-sm font-extrabold">사이드 패널</h2>
+            <p class="mt-1 text-xs leading-5 text-brand-muted">프로젝트 종류와 상관없이 사용할 수 있는 조밀한 필터/메뉴 영역 예시입니다.</p>
+
+            <nav class="mt-4 flex flex-col gap-1">
+              <a class="border border-brand-primary bg-brand-primary px-3 py-2 text-sm font-bold text-white" href="#">대시보드</a>
+              <a class="border border-transparent px-3 py-2 text-sm font-semibold text-brand-muted hover:border-brand-border hover:bg-brand-bg" href="#">목록 관리</a>
+              <a class="border border-transparent px-3 py-2 text-sm font-semibold text-brand-muted hover:border-brand-border hover:bg-brand-bg" href="#">리포트</a>
+              <a class="border border-transparent px-3 py-2 text-sm font-semibold text-brand-muted hover:border-brand-border hover:bg-brand-bg" href="#">설정</a>
+            </nav>
+
+            <div class="mt-5 border border-brand-border bg-brand-bg p-3">
+              <p class="text-xs font-bold text-brand-muted">상태 요약</p>
+              <div class="mt-3 h-2 overflow-hidden border border-brand-border bg-brand-surface">
+                <div class="h-full w-2/3 bg-brand-primary"></div>
+              </div>
+              <p class="mt-2 font-mono text-xs font-bold text-brand-muted">66.7%</p>
+            </div>
+          </aside>
+
+          <section class="flex flex-col gap-4 lg:col-span-9">
+            <div class="border border-brand-border bg-brand-surface p-4">
+              <div class="flex flex-col justify-between gap-3 border-b border-brand-border pb-4 sm:flex-row sm:items-center">
+                <div>
+                  <h2 class="font-display text-xl font-extrabold">목록 화면 예시</h2>
+                  <p class="mt-1 text-sm text-brand-muted">그림자보다 border와 spacing으로 구조를 드러냅니다.</p>
+                </div>
+                <div class="flex gap-2">
+                  <button class="border border-brand-border px-3 py-2 text-xs font-bold text-brand-muted hover:bg-brand-bg">취소</button>
+                  <button class="bg-brand-primary px-3 py-2 text-xs font-bold text-white hover:bg-brand-accent">저장</button>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <label class="flex flex-col gap-1">
+                  <span class="text-xs font-bold text-brand-muted">제목</span>
+                  <input class="h-9 border border-brand-border bg-brand-surface px-3 text-sm font-semibold focus:border-brand-primary focus:outline-none" value="Sample item" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-xs font-bold text-brand-muted">날짜</span>
+                  <input class="h-9 border border-brand-border bg-brand-surface px-3 text-sm font-semibold focus:border-brand-primary focus:outline-none" type="date" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-xs font-bold text-brand-muted">상태</span>
+                  <select class="h-9 border border-brand-border bg-brand-surface px-3 text-sm font-semibold focus:border-brand-primary focus:outline-none">
+                    <option>진행 중</option>
+                    <option>완료</option>
+                    <option>검토 필요</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="overflow-hidden border border-brand-border bg-brand-surface">
+              <table class="w-full border-collapse text-left text-xs">
+                <thead class="border-b border-brand-border bg-brand-bg text-brand-muted">
+                  <tr>
+                    <th class="p-3 font-bold">이름</th>
+                    <th class="p-3 font-bold">담당</th>
+                    <th class="p-3 font-bold">상태</th>
+                    <th class="p-3 text-right font-bold">수치</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-brand-border">
+                  <tr class="hover:bg-brand-bg">
+                    <td class="p-3 font-semibold">Alpha task</td>
+                    <td class="p-3 text-brand-muted">Product</td>
+                    <td class="p-3"><span class="border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">RUNNING</span></td>
+                    <td class="p-3 text-right font-mono font-bold">72</td>
+                  </tr>
+                  <tr class="hover:bg-brand-bg">
+                    <td class="p-3 font-semibold">Beta review</td>
+                    <td class="p-3 text-brand-muted">Design</td>
+                    <td class="p-3"><span class="border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">WARNING</span></td>
+                    <td class="p-3 text-right font-mono font-bold">18</td>
+                  </tr>
+                  <tr class="hover:bg-brand-bg">
+                    <td class="p-3 font-semibold">Release note</td>
+                    <td class="p-3 text-brand-muted">Dev</td>
+                    <td class="p-3"><span class="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">DONE</span></td>
+                    <td class="p-3 text-right font-mono font-bold">100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <article class="border border-brand-border bg-brand-surface p-4 transition-colors hover:border-brand-primary">
+                <p class="text-xs font-bold text-brand-muted">CARD</p>
+                <h3 class="mt-2 font-display text-lg font-extrabold">카드형 정보</h3>
+                <p class="mt-2 text-sm leading-6 text-brand-muted">카드는 반복 정보 단위를 묶을 때만 사용하고, 큰 그림자나 과한 이동 효과는 쓰지 않습니다.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="border border-brand-primary px-2 py-1 text-xs font-bold text-brand-primary">#tag</span>
+                  <span class="border border-brand-border px-2 py-1 text-xs font-bold text-brand-muted">#quiet</span>
+                </div>
+              </article>
+              <article class="border border-brand-border bg-brand-surface p-4">
+                <p class="text-xs font-bold text-brand-muted">TEXT</p>
+                <h3 class="mt-2 font-display text-lg font-extrabold">문서형 정보</h3>
+                <p class="mt-2 text-sm leading-7 text-brand-muted">문서형 화면에서는 운영 화면보다 줄 높이를 넓게 잡아 읽기 흐름을 유지합니다.</p>
+                <pre class="mt-4 overflow-auto border border-brand-border bg-[#1E293B] p-3 text-xs text-slate-100"><code>const radius = 6;
+const shadow = 'none';</code></pre>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

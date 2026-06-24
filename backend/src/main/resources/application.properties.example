@@ -1,0 +1,46 @@
+# Copy only the values you need into your local environment or deployment provider.
+# Do not commit real database passwords, JWT secrets, AWS keys, or GitHub tokens.
+
+# Shared profile selector
+project_environment=${PROJECT_ENVIRONMENT:DEV}
+
+# Common app settings
+app.jwt.secret=${JWT_SECRET:replace-with-at-least-32-byte-random-secret}
+app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+app.jwt.refresh-expiration-ms=${REFRESH_TOKEN_EXPIRATION_MS:1209600000}
+app.auth.refresh-cookie-secure=${REFRESH_COOKIE_SECURE:false}
+app.auth.refresh-cookie-same-site=${REFRESH_COOKIE_SAME_SITE:Lax}
+app.cors.frontend-origin=${FRONTEND_ORIGIN:http://localhost:5173}
+
+# DEV datasource defaults
+spring.datasource.url=${DEV_SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/taskflow?currentSchema=taskflow}
+spring.datasource.username=${DEV_SPRING_DATASOURCE_USERNAME:postgres}
+spring.datasource.password=${DEV_SPRING_DATASOURCE_PASSWORD:postgres}
+spring.jpa.hibernate.ddl-auto=${DEV_JPA_DDL_AUTO:update}
+spring.jpa.properties.hibernate.default_schema=${DEV_DB_SCHEMA:taskflow}
+
+# PROD datasource values should be registered in Render or another backend host.
+# spring.datasource.url=${SPRING_DATASOURCE_URL}
+# spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+# spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+# spring.jpa.hibernate.ddl-auto=${JPA_DDL_AUTO:none}
+
+# Database pool settings
+spring.datasource.hikari.maximum-pool-size=${DB_POOL_MAX_SIZE:5}
+spring.datasource.hikari.minimum-idle=${DB_POOL_MIN_IDLE:0}
+spring.datasource.hikari.connection-timeout=${DB_CONNECTION_TIMEOUT_MS:30000}
+spring.datasource.hikari.validation-timeout=${DB_VALIDATION_TIMEOUT_MS:5000}
+spring.datasource.hikari.idle-timeout=${DB_IDLE_TIMEOUT_MS:600000}
+spring.datasource.hikari.max-lifetime=${DB_MAX_LIFETIME_MS:840000}
+spring.datasource.hikari.keepalive-time=${DB_KEEPALIVE_TIME_MS:300000}
+spring.datasource.hikari.data-source-properties.prepareThreshold=${DB_PREPARE_THRESHOLD:0}
+
+# Private S3 message image storage
+app.aws.region=${AWS_REGION:ap-southeast-2}
+app.aws.s3.bucket=${AWS_S3_BUCKET:your-private-bucket}
+app.aws.s3.upload-url-expiration-seconds=${AWS_S3_UPLOAD_URL_EXPIRATION_SECONDS:300}
+app.aws.s3.download-url-expiration-seconds=${AWS_S3_DOWNLOAD_URL_EXPIRATION_SECONDS:600}
+app.aws.s3.max-image-size-bytes=${AWS_S3_MAX_IMAGE_SIZE_BYTES:3145728}
+
+# AWS credentials are intentionally not shown as Spring properties.
+# Register AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY only in the backend runtime environment.

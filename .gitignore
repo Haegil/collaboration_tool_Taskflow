@@ -1,0 +1,89 @@
+### OS files ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Local environment ###
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.development.local
+*.local
+*.local.*
+
+### Credentials / private keys ###
+.aws/
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+
+### Logs ###
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+### Node / Frontend ###
+node_modules/
+**/node_modules/
+**/.vite/
+**/dist/
+
+### Gradle / Java ###
+.gradle/
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+!**/gradle/wrapper/gradle-wrapper.jar
+
+### Spring Boot ###
+spring.log
+backend/src/main/resources/application-dev.properties
+backend/src/main/resources/application-dev.yml
+backend/src/main/resources/application-dev.yaml
+application-*.local.properties
+application-*.local.yml
+application-*.local.yaml
+
+### IDEs ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+### Eclipse / STS ###
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+### Runtime / generated ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+tmp/
+temp/

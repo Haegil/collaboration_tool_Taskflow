@@ -1,0 +1,12 @@
+# Copy this file to application-dev.properties for local backend development.
+# application-dev.properties is ignored by Git and should contain only your local values.
+
+spring.datasource.url=${DEV_SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/taskflow?currentSchema=taskflow}
+spring.datasource.username=${DEV_SPRING_DATASOURCE_USERNAME:postgres}
+spring.datasource.password=${DEV_SPRING_DATASOURCE_PASSWORD:postgres}
+spring.jpa.hibernate.ddl-auto=${DEV_JPA_DDL_AUTO:update}
+spring.jpa.properties.hibernate.format_sql=${DEV_HIBERNATE_FORMAT_SQL:true}
+spring.jpa.properties.hibernate.default_schema=${DEV_DB_SCHEMA:taskflow}
+app.auth.refresh-cookie-secure=${DEV_REFRESH_COOKIE_SECURE:false}
+app.auth.refresh-cookie-same-site=${DEV_REFRESH_COOKIE_SAME_SITE:Lax}
+app.cors.frontend-origin=${DEV_FRONTEND_ORIGIN:http://localhost:5173}
